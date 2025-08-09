@@ -109,10 +109,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['actualizar'])) {
     $carrito_id = intval($_POST['carrito_id']);
     $nueva_cantidad = max(1, intval($_POST['cantidad']));
     
-    mysqli_query($conexion, 
-        "UPDATE carrito SET cantidad='$nueva_cantidad' 
-         WHERE id='$carrito_id' 
-         AND id_usuario='$usuario_id'");
+    $stmt = $conexion->prepare(
+        "UPDATE carrito SET cantidad=? 
+         WHERE id=? AND id_usuario=?"
+    );
+    $stmt->bind_param("iii", $nueva_cantidad, $carrito_id, $usuario_id);
+    $stmt->execute();
+
+    $stmt->close();
     
     header("Location: carrito.php");
     exit();
