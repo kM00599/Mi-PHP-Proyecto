@@ -33,11 +33,14 @@ include '../db.php';
 <?php
 if (isset($_GET['id'])) {
     $id = intval($_GET['id']);
+    if ($id > 0 || is_numeric($_GET['id'])) {
     $query = "SELECT * FROM productos WHERE id_productos = $id";
     $resultado = mysqli_query($conexion, $query);
-
+        } else {
+         echo "ID inválido.";
+         }
     if (mysqli_num_rows($resultado) == 1) {
-        $producto = mysqli_fetch_assoc($resultado);
+        $producto = (object) mysqli_fetch_assoc($resultado);
     } else {
         echo "<p>Producto no encontrado.</p>";
         exit();
@@ -129,3 +132,4 @@ document.getElementById('precio').addEventListener('keydown', function(e) {
 
 </body>
 </html>
+
